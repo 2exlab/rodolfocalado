@@ -8,6 +8,9 @@
 <meta property="og:description" content="Sistemas, UX e Neurodiversidade. Recife, Pernambuco.">
 <meta property="og:image" content="https://2exlab.github.io/rodolfocalado/foto-rodolfo-calado.jpg">
 <meta property="og:url" content="https://2exlab.github.io/rodolfocalado/">
+<meta property="og:type" content="profile">
+<meta property="og:image:alt" content="Fotografia de Rodolfo Calado">
+<link rel="canonical" href="https://2exlab.github.io/rodolfocalado/">
 <title>Rodolfo Calado — Gestor de Sistemas e UX Sênior</title>
 <style>
 :root{--bg:#efede7;--panel:#f8f7f3;--card:#fff;--ink:#1c1b18;--muted:#5d5a52;--line:#e2dfd5;--chip:#f2f0e9;--green:#0e7a5f;--purple:#6d4fc2;--red:#c2410c;--focus:#005fcc}
@@ -38,16 +41,12 @@ main{padding:clamp(1.2rem,3.5vw,2.4rem)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .topbar h1{font-size:1.25rem;margin:0}
 .top-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:.55rem;text-decoration:none;font-weight:600;border:1.5px solid #1c1b18;font-size:.95rem;background:#fff}
+.btn{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:.6rem 1.1rem;border-radius:.55rem;text-decoration:none;font-weight:600;border:1.5px solid #1c1b18;font-size:.95rem;background:#fff}
 .btn.primary{background:#1c1b18;color:#fff}
 .btn:hover{text-decoration:underline}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.5rem,4vw,2.6rem);display:grid;gap:2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgb(28 27 24/.05)}
-@media(min-width:52rem){.hero{grid-template-columns:1fr 13rem;align-items:center}}
 .hero h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 1rem}
-.hero p{color:var(--muted);font-size:1.08rem;max-width:36rem;margin:0}
-.portrait{text-align:center}
-.photo{width:min(12rem,60vw);aspect-ratio:1;border-radius:50%;margin:0 auto;object-fit:cover;display:block;border:4px solid #fff;box-shadow:0 2px 10px rgb(28 27 24/.12)}
-.photo strong{display:block;font-size:2.2rem;color:var(--ink)}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:44rem;margin:0}
 .badge{display:inline-flex;align-items:center;gap:.5rem;background:#e9f2ec;border:1px solid #cfe0d4;color:#14532d;border-radius:999px;padding:.35rem .85rem;font-size:.88rem;font-weight:600;margin-top:1rem}
 .badge i{width:.55rem;height:.55rem;border-radius:50%;background:#2e7d32}
 /* quadro de colunas, como na referência */
@@ -86,15 +85,15 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
     <span class="brand">Rodolfo Calado<small>Gestor de Sistemas e UX Sênior</small></span>
   </div>
   <nav aria-label="Seções da página"><ul>
-    <li><a href="#inicio" aria-current="page">⌂&nbsp; Início</a></li>
-    <li><a href="#perfil">◎&nbsp; Perfil</a></li>
+    <li><a href="#inicio" aria-current="page"><span aria-hidden="true">⌂</span>&nbsp; Início</a></li>
+    <li><a href="#perfil"><span aria-hidden="true">◎</span>&nbsp; Perfil</a></li>
   </ul></nav>
   <p class="side-label">Áreas</p>
   <nav aria-label="Áreas"><ul>
-    <li><a href="#projetos">▦&nbsp; Projetos</a></li>
-    <li><a href="#trajetoria">▦&nbsp; Trajetória</a></li>
-    <li><a href="#contato">▦&nbsp; Contato</a></li>
-    <li><a href="https://2exlab.github.io/">↗&nbsp; 2ex-lab</a></li>
+    <li><a href="#projetos"><span aria-hidden="true">▦</span>&nbsp; Projetos</a></li>
+    <li><a href="#trajetoria"><span aria-hidden="true">▦</span>&nbsp; Trajetória</a></li>
+    <li><a href="#contato"><span aria-hidden="true">▦</span>&nbsp; Contato</a></li>
+    <li><a href="https://2exlab.github.io/"><span aria-hidden="true">↗</span>&nbsp; 2ex-lab</a></li>
   </ul></nav>
   <p class="side-note">Sistemas, UX e Neurodiversidade.<br>Recife, Pernambuco.</p>
 </aside>
@@ -103,7 +102,7 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
   <div class="topbar">
     <h1>Presença profissional</h1>
     <div class="top-actions">
-      <a class="btn" href="mailto:rodolfocalado@gmail.com">✉ Contato</a>
+      <a class="btn" href="mailto:rodolfocalado@gmail.com"><span aria-hidden="true">✉</span> Contato</a>
       <a class="btn primary" href="curriculo-rodolfo-calado.pdf" download>Baixar currículo</a>
     </div>
   </div>
@@ -112,7 +111,7 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
     <div>
       <h2>Olá, sou Rodolfo. Construo sistemas que consideram pessoas.</h2>
       <p><span class="badge"><i aria-hidden="true"></i>Recife, Pernambuco</span></p>
-      <p>Pesquisa, arquitetura da informação, acessibilidade e interfaces claras — a pergunta que orienta o trabalho: o sistema foi projetado considerando a variabilidade humana, ou espera que todas as pessoas se adaptem a ele?</p>
+      <p>Experiência em sistemas, UX e arquitetura da informação: compreender o problema, estruturar a solução e validar com pessoas — pesquisa com usuários, prototipação, acessibilidade e interfaces claras. A pergunta que orienta o trabalho: “O sistema foi projetado considerando a variabilidade humana ou espera que todas as pessoas se adaptem a ele?”</p>
     </div>
 
   </div>
@@ -123,7 +122,7 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
       <article class="card">
         <h3>Resumo executivo</h3>
         <p>Atuação documentada desde 2005 em interfaces, produtos web e sistemas corporativos — CIn-UFPE, CESAR, Procenge e Porto Digital.</p>
-        <p>Combina pesquisa com usuários, arquitetura de sistemas, prototipação, design systems e acessibilidade digital.</p>
+        <p>Combina pesquisa com usuários, arquitetura da informação e de sistemas, prototipação, design systems e acessibilidade digital, integrando tecnologia e variabilidade humana.</p>
         <span class="tag green">Sistemas e UX</span>
       </article>
       <article class="card">
@@ -152,7 +151,7 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
         <h3>2ex-lab — dupla excepcionalidade e neurodivergências</h3>
         <p>Laboratório independente fundado e dirigido por Rodolfo: pesquisa orientada por evidências, biblioteca digital acessível e distribuição audiovisual.</p>
         <p>Limite explícito: atuação em sistemas e UX, não clínica nem acadêmica.</p>
-        <p><a href="https://2exlab.github.io/">Visitar projeto ↗</a></p>
+        <p><a href="https://2exlab.github.io/">Visitar projeto <span aria-hidden="true">↗</span></a></p>
         <span class="tag">Ciência e acessibilidade</span>
       </article>
       <article class="card">
@@ -177,8 +176,8 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
       <article class="card"><p class="when">1996 — 2008</p><h3>Design, web e sinalização</h3><p>AESO/Barros Melo, Mix Tecnologia, Cartello, SIGNFIX e SIGNCOPY.</p></article>
       <article class="card" id="contato">
         <h3>Vamos construir algo útil.</h3>
-        <p><a class="btn primary" href="mailto:rodolfocalado@gmail.com">✉ rodolfocalado@gmail.com</a></p>
-        <p><a href="curriculo-rodolfo-calado.pdf" download>Currículo completo (PDF) ↓</a></p>
+        <p><a class="btn primary" href="mailto:rodolfocalado@gmail.com"><span aria-hidden="true">✉</span> rodolfocalado@gmail.com</a></p>
+        <p><a href="curriculo-rodolfo-calado.pdf" download>Currículo completo (PDF) <span aria-hidden="true">↓</span></a></p>
         <span class="tag red">Contato</span>
       </article>
     </section>
