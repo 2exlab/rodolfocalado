@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rodolfo Calado — Gestor de Sistemas e UX Sênior. Sistemas, UX e Neurodiversidade. Recife, Pernambuco.">
+<meta property="og:title" content="Rodolfo Calado — Gestor de Sistemas e UX Sênior">
+<meta property="og:description" content="Sistemas, UX e Neurodiversidade. Recife, Pernambuco.">
+<meta property="og:image" content="https://2exlab.github.io/rodolfocalado/foto-rodolfo-calado.jpg">
+<meta property="og:url" content="https://2exlab.github.io/rodolfocalado/">
+<title>Rodolfo Calado — Gestor de Sistemas e UX Sênior</title>
+<style>
+:root{--bg:#efede7;--panel:#f8f7f3;--card:#fff;--ink:#1c1b18;--muted:#5d5a52;--line:#e2dfd5;--chip:#f2f0e9;--green:#0e7a5f;--purple:#6d4fc2;--red:#c2410c;--focus:#005fcc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.skip{position:absolute;left:-9999px;top:0;background:#1c1b18;color:#fff;padding:.75rem 1rem;z-index:10}
+.skip:focus{left:0}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.app{display:grid;min-height:100vh}
+@media(min-width:64rem){.app{grid-template-columns:16.5rem 1fr}}
+/* barra lateral, como na referência */
+aside{background:var(--panel);border-bottom:1px solid var(--line);padding:1.3rem 1.25rem}
+@media(min-width:64rem){aside{border-bottom:0;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}}
+.side-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
+.avatar{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;flex:none}
+.brand{font-weight:700}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+nav ul{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+nav a{display:block;text-decoration:none;padding:.5rem .7rem;border-radius:.5rem;font-size:.97rem}
+nav a:hover{background:#eceade}
+nav a[aria-current]{background:#e9e6da;font-weight:600}
+.side-label{color:var(--muted);font-size:.85rem;margin:1.5rem 0 .5rem .7rem}
+.side-note{color:var(--muted);font-size:.9rem;margin:1.6rem .7rem 0}
+/* área principal */
+main{padding:clamp(1.2rem,3.5vw,2.4rem)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.topbar h1{font-size:1.25rem;margin:0}
+.top-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:.55rem;text-decoration:none;font-weight:600;border:1.5px solid #1c1b18;font-size:.95rem;background:#fff}
+.btn.primary{background:#1c1b18;color:#fff}
+.btn:hover{text-decoration:underline}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.5rem,4vw,2.6rem);display:grid;gap:2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgb(28 27 24/.05)}
+@media(min-width:52rem){.hero{grid-template-columns:1fr 13rem;align-items:center}}
+.hero h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 1rem}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:36rem;margin:0}
+.portrait{text-align:center}
+.photo{width:min(12rem,60vw);aspect-ratio:1;border-radius:50%;margin:0 auto;object-fit:cover;display:block;border:4px solid #fff;box-shadow:0 2px 10px rgb(28 27 24/.12)}
+.photo strong{display:block;font-size:2.2rem;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:#e9f2ec;border:1px solid #cfe0d4;color:#14532d;border-radius:999px;padding:.35rem .85rem;font-size:.88rem;font-weight:600;margin-top:1rem}
+.badge i{width:.55rem;height:.55rem;border-radius:50%;background:#2e7d32}
+/* quadro de colunas, como na referência */
+.board{display:grid;gap:1.4rem;align-items:start}
+@media(min-width:64rem){.board{grid-template-columns:repeat(3,1fr)}}
+.col-head{display:flex;align-items:center;gap:.55rem;font-weight:700;margin:0 0 1rem;font-size:1.02rem}
+.col-head .dot{width:.95rem;height:.95rem;border-radius:50%;border:2.5px solid var(--green);flex:none}
+.col-head.purple .dot{border-color:var(--purple)}
+.col-head.red .dot{border-color:var(--red)}
+.col-head .count{color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgb(28 27 24/.05)}
+.card h3{margin:0 0 .6rem;font-size:1.06rem;line-height:1.35}
+.card p,.card li{color:var(--muted);font-size:.96rem}
+.card p{margin:.4rem 0}
+.card ul{margin:.4rem 0;padding-left:1.15rem}
+.card a{font-weight:600;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.tag{display:inline-flex;align-items:center;gap:.45rem;background:var(--chip);border-radius:999px;padding:.3rem .8rem;font-size:.86rem;color:var(--muted);margin-top:.8rem}
+.tag::before{content:"";width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--purple)}
+.tag.green::before{border-color:var(--green)}
+.tag.red::before{border-color:var(--red)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0;padding:0}
+.chips li{background:var(--chip);border:1px solid var(--line);border-radius:.45rem;padding:.35rem .7rem;font-size:.88rem;font-weight:600;color:var(--ink)}
+.when{color:var(--muted);font-size:.88rem;font-weight:600}
+footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,.top-actions{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="app">
+<aside>
+  <div class="side-top">
+    <img class="avatar" src="foto-rodolfo-calado.jpg" alt="" width="640" height="640">
+    <span class="brand">Rodolfo Calado<small>Gestor de Sistemas e UX Sênior</small></span>
+  </div>
+  <nav aria-label="Seções da página"><ul>
+    <li><a href="#inicio" aria-current="page">⌂&nbsp; Início</a></li>
+    <li><a href="#perfil">◎&nbsp; Perfil</a></li>
+  </ul></nav>
+  <p class="side-label">Áreas</p>
+  <nav aria-label="Áreas"><ul>
+    <li><a href="#projetos">▦&nbsp; Projetos</a></li>
+    <li><a href="#trajetoria">▦&nbsp; Trajetória</a></li>
+    <li><a href="#contato">▦&nbsp; Contato</a></li>
+    <li><a href="https://2exlab.github.io/">↗&nbsp; 2ex-lab</a></li>
+  </ul></nav>
+  <p class="side-note">Sistemas, UX e Neurodiversidade.<br>Recife, Pernambuco.</p>
+</aside>
+
+<main id="conteudo">
+  <div class="topbar">
+    <h1>Presença profissional</h1>
+    <div class="top-actions">
+      <a class="btn" href="mailto:rodolfocalado@gmail.com">✉ Contato</a>
+      <a class="btn primary" href="curriculo-rodolfo-calado.pdf" download>Baixar currículo</a>
+    </div>
+  </div>
+
+  <div class="hero" id="inicio">
+    <div>
+      <h2>Olá, sou Rodolfo. Construo sistemas que consideram pessoas.</h2>
+      <p>Pesquisa, arquitetura da informação, acessibilidade e interfaces claras — a pergunta que orienta o trabalho: o sistema foi projetado considerando a variabilidade humana, ou espera que todas as pessoas se adaptem a ele?</p>
+    </div>
+    <div class="portrait">
+      <img class="photo" src="foto-rodolfo-calado.jpg" alt="Fotografia de Rodolfo Calado" width="640" height="640">
+      <span class="badge"><i aria-hidden="true"></i>Recife, Pernambuco</span>
+    </div>
+  </div>
+
+  <div class="board">
+    <section id="perfil" aria-labelledby="h-perfil">
+      <h2 class="col-head" id="h-perfil"><span class="dot" aria-hidden="true"></span>Perfil <span class="count">3</span></h2>
+      <article class="card">
+        <h3>Resumo executivo</h3>
+        <p>Atuação documentada desde 2005 em interfaces, produtos web e sistemas corporativos — CIn-UFPE, CESAR, Procenge e Porto Digital.</p>
+        <p>Combina pesquisa com usuários, arquitetura de sistemas, prototipação, design systems e acessibilidade digital.</p>
+        <span class="tag green">Sistemas e UX</span>
+      </article>
+      <article class="card">
+        <h3>Competências</h3>
+        <ul class="chips">
+          <li>UX Research</li><li>Arquitetura da informação</li><li>Figma</li><li>Axure</li>
+          <li>Acessibilidade WCAG</li><li>Design systems</li><li>HTML/CSS</li><li>WordPress</li>
+          <li>IA aplicada a UX</li><li>Automação</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Formação</h3>
+        <ul>
+          <li>Tecnólogo em Web Design e Sistemas para Internet — Faculdade Marista Recife</li>
+          <li>Técnico em Desenho de Artes Gráficas — ETE Agamenon Magalhães</li>
+          <li>Extensões em UX e Acessibilidade Digital — CESAR School (2012)</li>
+          <li>Aluno homenageado do curso superior (2007)</li>
+        </ul>
+        <span class="tag green">Formação</span>
+      </article>
+    </section>
+
+    <section id="projetos" aria-labelledby="h-projetos">
+      <h2 class="col-head purple" id="h-projetos"><span class="dot" aria-hidden="true"></span>Projetos <span class="count">3</span></h2>
+      <article class="card">
+        <h3>2ex-lab — dupla excepcionalidade e neurodivergências</h3>
+        <p>Laboratório independente fundado e dirigido por Rodolfo: pesquisa orientada por evidências, biblioteca digital acessível e distribuição audiovisual.</p>
+        <p>Limite explícito: atuação em sistemas e UX, não clínica nem acadêmica.</p>
+        <p><a href="https://2exlab.github.io/">Visitar projeto ↗</a></p>
+        <span class="tag">Ciência e acessibilidade</span>
+      </article>
+      <article class="card">
+        <h3>Plataformas empresariais — Procenge</h3>
+        <p>Interfaces acessíveis e inclusivas para sistemas corporativos, com arquitetura da informação, prototipação e testes de usabilidade.</p>
+        <span class="tag">UX Sênior · 2012–2014</span>
+      </article>
+      <article class="card">
+        <h3>Megaware — CIn-UFPE</h3>
+        <p>Interfaces para sistema de gerenciamento de estoque e vendas no Centro de Informática da UFPE, com prototipação e validação com usuários.</p>
+        <span class="tag">Interfaces · 2009–2010</span>
+      </article>
+    </section>
+
+    <section id="trajetoria" aria-labelledby="h-trajetoria">
+      <h2 class="col-head red" id="h-trajetoria"><span class="dot" aria-hidden="true"></span>Trajetória <span class="count">6</span></h2>
+      <article class="card"><p class="when">2026 — atual</p><h3>Fundador — 2ex-lab</h3><span class="tag red">Projeto autoral</span></article>
+      <article class="card"><p class="when">2014 — atual</p><h3>UX Sênior e projetos autorais</h3><p>Envolva-se, Percepta Cognitiva, AtivoConvergente e ReIncluder Space: sistemas web, WordPress/ERP e automação.</p></article>
+      <article class="card"><p class="when">2012 — 2014</p><h3>Senior UX Designer — Procenge</h3></article>
+      <article class="card"><p class="when">2011 — 2012</p><h3>Desenvolvedor web — OffShop e Porto Digital</h3></article>
+      <article class="card"><p class="when">2008 — 2010</p><h3>Designer de interfaces — CESAR e UFPE/CIn</h3><p>Portais corporativos, Departamento de Design e Megaware.</p></article>
+      <article class="card"><p class="when">1996 — 2008</p><h3>Design, web e sinalização</h3><p>AESO/Barros Melo, Mix Tecnologia, Cartello, SIGNFIX e SIGNCOPY.</p></article>
+      <article class="card" id="contato">
+        <h3>Vamos construir algo útil.</h3>
+        <p><a class="btn primary" href="mailto:rodolfocalado@gmail.com">✉ rodolfocalado@gmail.com</a></p>
+        <p><a href="curriculo-rodolfo-calado.pdf" download>Currículo completo (PDF) ↓</a></p>
+        <span class="tag red">Contato</span>
+      </article>
+    </section>
+  </div>
+
+  <footer>Rodolfo Calado — Conhecimento para compreender. Tecnologia para transformar.</footer>
+</main>
+</div>
+</body>
+</html>
