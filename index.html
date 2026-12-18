@@ -24,7 +24,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:
 aside{background:var(--panel);border-bottom:1px solid var(--line);padding:1.3rem 1.25rem}
 @media(min-width:64rem){aside{border-bottom:0;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}}
 .side-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
-.avatar{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;flex:none}
+.avatar{width:2.2rem;height:2.2rem;max-width:2.2rem;border-radius:50%;object-fit:cover;flex:none}
 .brand{font-weight:700}
 .brand small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
 nav ul{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
@@ -82,7 +82,7 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
 <div class="app">
 <aside>
   <div class="side-top">
-    <img class="avatar" src="foto-rodolfo-calado.jpg" alt="" width="640" height="640">
+    <img class="avatar" src="foto-rodolfo-calado.jpg" alt="Fotografia de Rodolfo Calado">
     <span class="brand">Rodolfo Calado<small>Gestor de Sistemas e UX Sênior</small></span>
   </div>
   <nav aria-label="Seções da página"><ul>
@@ -111,12 +111,10 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
   <div class="hero" id="inicio">
     <div>
       <h2>Olá, sou Rodolfo. Construo sistemas que consideram pessoas.</h2>
+      <p><span class="badge"><i aria-hidden="true"></i>Recife, Pernambuco</span></p>
       <p>Pesquisa, arquitetura da informação, acessibilidade e interfaces claras — a pergunta que orienta o trabalho: o sistema foi projetado considerando a variabilidade humana, ou espera que todas as pessoas se adaptem a ele?</p>
     </div>
-    <div class="portrait">
-      <img class="photo" src="foto-rodolfo-calado.jpg" alt="Fotografia de Rodolfo Calado" width="640" height="640">
-      <span class="badge"><i aria-hidden="true"></i>Recife, Pernambuco</span>
-    </div>
+
   </div>
 
   <div class="board">
