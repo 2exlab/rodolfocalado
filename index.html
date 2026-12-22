@@ -73,6 +73,16 @@ main{padding:clamp(1.2rem,3.5vw,2.4rem)}
 .when{color:var(--muted);font-size:.88rem;font-weight:600}
 footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* destaque de seção no desktop: menu orienta o olho entre colunas */
+@media(min-width:64rem){
+.board section{border-radius:1rem;padding:.9rem;margin:-.9rem;transition:background .25s ease,opacity .25s ease}
+.hero{transition:box-shadow .25s ease,outline-color .25s ease;outline:3px solid transparent}
+.board.has-highlight section{opacity:.55}
+.board.has-highlight section.is-highlight{opacity:1;background:#e0dac9}
+.hero.is-highlight{outline-color:#b9b096;box-shadow:0 4px 18px rgb(28 27 24/.12)}
+.card.is-highlight{outline:3px solid #b9b096;outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){.board section,.hero{transition:none}}
 @media print{aside,.top-actions{display:none}body{background:#fff}}
 </style>
 </head>
@@ -186,5 +196,33 @@ footer{color:var(--muted);font-size:.93rem;padding:1.6rem 0 .4rem}
   <footer>Rodolfo Calado — Conhecimento para compreender. Tecnologia para transformar.</footer>
 </main>
 </div>
+<script>
+(function(){
+  var board=document.querySelector('.board');
+  var links=document.querySelectorAll('aside nav a[href^="#"]');
+  function clear(){
+    document.querySelectorAll('.is-highlight').forEach(function(el){el.classList.remove('is-highlight')});
+    if(board)board.classList.remove('has-highlight');
+  }
+  function highlight(id){
+    clear();
+    var target=document.getElementById(id);
+    if(!target)return;
+    target.classList.add('is-highlight');
+    var sec=target.closest('.board section'); if(sec){sec.classList.add('is-highlight'); if(board)board.classList.add('has-highlight');}
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(function(a){
+    var id=a.getAttribute('href').slice(1);
+    a.addEventListener('click',function(){highlight(id)});
+    a.addEventListener('mouseenter',function(){highlight(id)});
+    a.addEventListener('focus',function(){highlight(id)});
+  });
+  if(location.hash)highlight(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
